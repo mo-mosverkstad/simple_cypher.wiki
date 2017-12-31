@@ -8,6 +8,17 @@ _**plain text**_: simplecyphercode ---- _**encryption**_ (_**algorithm**_: caesa
 
 _**encrypted text**_: vlpsohfcskhufrgh ---- _**decryption**_ (_**algorithm**_: caesar; _**key**_: -3) ----> _**plain text**_: simplecyphercode
 
+_**text**_: plain text or encrypted text.
+
+_**algorithm**_: encryption algorithm, e.g. caesar, atbash and so on.
+
+_**howto**_: the operation, including enc (encryption) and dec (decryption).
+
+_**key**_: the key which is used in the encryption algorithm.
+
+_**profile (prof)**_: profile is a string which equals howto#algorithm#key
+
+
 ## 1st step: classification
 To all of my cypher algorithms, it can be divided two (maybe more in the future) groups so far.
 * Group 1 (mapping): in this kind of algorithms, the letter in the plain text is mapped to another letter in the encrypted text. The typical algorithms are atbash, caesar, vigenere and fairplay.
@@ -16,3 +27,10 @@ To all of my cypher algorithms, it can be divided two (maybe more in the future)
 
 ## 2nd step: abstraction
 The common parts should be abstracted from different encryption or decryption algorithms coding.
+
+For the different groups, the algorithm mechanisms are different.
+* Group mapping: in this group of algorithms, one letter (or digit) in the plain text can be mapped to another one in the encryption, so the key-point of the mapping algorithm is to build the mapping table (dictionary in the python). For example, in the caesar algorithm with key (+3), the mapping table (python dictionary) should be {'a':'c', 'b':'d',...}. Once this table is built, the encryption and decryption should be implemented very easily.
+* Group transposition: in this group of algorithms, the common part is to map the letter or digit position to another one in the encryption, and then the key-point of the transposition algorithm is also to build the mapping table, which map the original letter position in the plain to the new one in the encrypted text. For example, in the reversed algorithm, the mapping table (python dictionary) should be {0:-1, 1:-2, ...}.
+
+## 3rd step: customerization
+Based on the abstraction (step 2), the customerization should be very easy.
